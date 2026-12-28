@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon défi 100 % LEGO</title>
+<meta name="claude:search" content="Checklist pour terminer à 100 % des jeux vidéo LEGO. On coche chaque jeu, on ajoute sa jaquette et on suit sa progression. Fond animé d’une ville en briques en 3D avec des voitures qui roulent.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#6fc3f0;--card:#fff;--ink:#15213b;--y:#ffd21f;--r:#d9232e;--g:#14803c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1b3d;--card:#1b2a52;--ink:#f3f6ff;--g:#3ddc74}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Fredoka,system-ui,sans-serif}
+#fond{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:#93ccf5}
+#voir{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--y);color:#15213b;font:600 1rem Fredoka,system-ui,sans-serif;box-shadow:0 4px 0 #0005;cursor:pointer}
+.cache{visibility:hidden}
+main>p{background:var(--card);border-radius:10px;padding:10px 14px}
+main{position:relative;max-width:1000px;margin:auto;padding:24px 16px 90px}
+header{background:#15213b;color:#fff;text-align:center;border-radius:14px;padding:20px;box-shadow:inset 0 -8px #0002,0 6px 0 #0003}
+h1{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;font-size:clamp(1.6rem,6vw,2.4rem)}
+#logo{display:grid;place-content:center;min-width:100px;height:100px;border:2px dashed currentColor;border-radius:8px;font-size:.8rem;cursor:pointer;overflow:hidden;position:relative}
+#logo.plein{border:0}
+#logo img{height:100px;max-width:260px;object-fit:contain}
+#logo input{position:absolute;opacity:0;width:1px;height:1px}
+#logo:focus-within{outline:3px solid #15213b}
+header{background:#93ccf5;color:#15213b}
+@media(prefers-color-scheme:dark){header{background:#18244a;color:#fff}}
+header p{margin:0 0 12px}
+.barre{height:22px;background:#fff;border-radius:6px;overflow:hidden}
+#jauge{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--r) 0 26px,#a5141d 26px 29px);transition:width .4s}
+ul{list-style:none;padding:0;display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+li{background:var(--card);border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:8px;border-top:10px solid var(--c);box-shadow:0 6px 0 #0003}
+li.fini{outline:4px solid var(--g)}
+.cover{aspect-ratio:3/4;border-radius:16px;background:var(--c);display:grid;place-content:center;text-align:center;cursor:pointer;overflow:hidden;position:relative;color:#fff;font-weight:600;text-shadow:0 2px 3px #000a}
+.cover span{font-size:4.5rem}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover input{position:absolute;opacity:0;width:1px;height:1px}
+.cover:focus-within,.check input:focus-visible{outline:3px solid var(--ink)}
+h2{font-size:1.15rem;margin:0}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer;min-height:40px}
+.check input{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin:0;flex:none;border:2px solid var(--ink);border-radius:10px;display:grid;place-content:center;cursor:pointer}
+.check input:checked{background:var(--g);border-color:var(--g)}
+.check input:checked::after{content:"✓";color:#fff;font-size:20px;font-weight:700}
+:root{--glass:#ffffffd9}
+@media(prefers-color-scheme:dark){:root{--glass:#131c36d9}}
+body,#voir{font-family:Outfit,system-ui,sans-serif}
+header{background:#93ccf5bf;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #fff8;border-radius:28px;box-shadow:0 20px 50px #0b1d3a33;padding:24px}
+@media(prefers-color-scheme:dark){header{background:#18244abf;border-color:#fff2}}
+h1{font-weight:800;letter-spacing:-.02em}
+.barre{height:10px;border-radius:99px;background:#fff9}
+#jauge{border-radius:99px;background:linear-gradient(90deg,#34d399,#15803d)}
+main>p{width:fit-content;margin:18px auto;border-radius:99px;text-align:center;background:var(--glass)}
+ul{gap:16px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+li{background:var(--glass);border:1px solid #fff5;box-shadow:0 12px 32px #0b1d3a33;padding:10px;gap:10px;transition:transform .2s}
+li:hover{transform:translateY(-4px)}
+li.fini{outline:2px solid #16a34a}
+h2{font-size:1rem;font-weight:600;line-height:1.25;flex:1}
+.cover{background:linear-gradient(160deg,var(--c),#0f172a);text-shadow:none;font-size:.85rem}
+.cover span{font-size:3rem}
+.check{justify-content:center;gap:8px;border-radius:99px;background:#7f8ea82e;min-height:44px;font-size:.85rem;padding:0 8px}
+.check input{width:22px;height:22px;border-radius:8px}
+.check input:checked::after{font-size:14px}
+.check:has(:checked){background:#15803d;color:#fff}
+.check:has(:checked) input{border-color:#fff}
+#voir{border-radius:99px;background:var(--glass);color:var(--ink);box-shadow:0 10px 30px #0004}
+ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="fond" aria-hidden="true"></div>
+<main>
+<header>
+<h1><label id="logo"><span>Ajouter<br>le logo</span><img alt="LEGO" hidden><input type="file" accept="image/*" aria-label="Ajouter le logo"></label> Mon défi 100 %</h1>
+<p id="score" aria-live="polite"></p>
+<div class="barre"><div id="jauge"></div></div>
+</header>
+<p><b>Touche une image pour ajouter la jaquette du jeu.</b></p>
+<ul id="liste"></ul>
+</main>
+<button id="voir" type="button">Voir la ville</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const J=[
+["hp1","Harry Potter : Années 1–4","🪄","#7a1f2b"],
+["pc","Pirates des Caraïbes","🏴‍☠️","#1c5d6b"],
+["hp2","Harry Potter : Années 5–7","⚡","#3b3f4a"],
+["b2","Batman 2 : DC Super Heroes","🦇","#27384f"],
+["sda","Le Seigneur des Anneaux","💍","#6b5416"],
+["city","City Undercover","🚓","#1d4f9c"],
+["m1","Marvel Super Heroes","🦸","#c4202b"],
+["f1","La Grande Aventure","🧱","#b35c00"],
+["ho","Le Hobbit","🐉","#2f6b35"],
+["b3","Batman 3 : Au-delà de Gotham","🏮","#146b45"],
+["jw","Jurassic World","🦖","#5a4a2a"],
+["nj","Ninjago, le film","🥷","#2e7d1f"],
+["m2","Marvel Super Heroes 2","⏳","#a0307a"],
+["dc","DC Super-Vilains","🃏","#5b2a86"],
+["f2","La Grande Aventure 2","🏗️","#0f6fb0"],
+["sw","La Saga Skywalker","🚀","#1d2a6b"]];
+const lire=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const garder=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const liste=document.getElementById("liste");
+const logo=document.getElementById("logo");
+function voirLogo(src){const i=logo.querySelector("img");i.src=src;i.hidden=false;logo.querySelector("span").hidden=true;logo.classList.add("plein")}
+if(lire("logo"))voirLogo(lire("logo"));
+logo.querySelector("input").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const s=new Image();s.onload=()=>{const k=Math.min(1,400/s.width),c=document.createElement("canvas");c.width=s.width*k;c.height=s.height*k;c.getContext("2d").drawImage(s,0,0,c.width,c.height);const d=c.toDataURL("image/png");voirLogo(d);garder("logo",d)};s.src=r.result};r.readAsDataURL(f)};
+function rogner(s){
+ const w=s.width,h=s.height,c=document.createElement("canvas");c.width=w;c.height=h;
+ const g=c.getContext("2d");g.drawImage(s,0,0);
+ const p=g.getImageData(0,0,w,h).data;
+ const blanc=(x,y)=>{const i=(y*w+x)*4;return p[i+3]<20||(p[i]>225&&p[i+1]>225&&p[i+2]>225)};
+ const vide=(n,f)=>{let k=0;for(let i=0;i<n;i++)if(f(i))k++;return k>n*.92};
+ let a=0,b=h-1,l=0,r=w-1;
+ while(a<b&&vide(w,x=>blanc(x,a)))a++;
+ while(b>a&&vide(w,x=>blanc(x,b)))b--;
+ while(l<r&&vide(b-a+1,y=>blanc(l,a+y)))l++;
+ while(r>l&&vide(b-a+1,y=>blanc(r,a+y)))r--;
+ if(r-l<w*.3||b-a<h*.3)return s.src;
+ const o=document.createElement("canvas");o.width=r-l+1;o.height=b-a+1;
+ o.getContext("2d").drawImage(c,l,a,o.width,o.height,0,0,o.width,o.height);
+ return o.toDataURL("image/jpeg",.9);
+}
+function maj(){
+ const n=liste.querySelectorAll(".fini").length,p=Math.round(n/J.length*100);
+ document.getElementById("score").textContent=n===J.length?"Bravo, tout est terminé à 100 % ! 🏆":n+" jeux terminés sur "+J.length+" ("+p+" %)";
+ document.getElementById("jauge").style.width=p+"%";
+}
+J.forEach(([id,nom,e,c])=>{
+ const li=document.createElement("li");li.style.setProperty("--c",c);
+ li.innerHTML=`<label class="cover"><span>${e}</span>Ajouter la jaquette<img alt="Jaquette : ${nom}" hidden><input type="file" accept="image/*" aria-label="Ajouter la jaquette : ${nom}"></label><h2>${nom}</h2><label class="check"><input type="checkbox">Terminé à 100 %</label>`;
+ const img=li.querySelector("img"),box=li.querySelector("[type=checkbox]"),file=li.querySelector("[type=file]");
+ const voir=src=>{img.hidden=false;if(id!=="sda"){img.src=src;return}const s=new Image();s.onload=()=>{img.src=rogner(s)};s.src=src};
+ if(lire("cov-"+id))voir(lire("cov-"+id));
+ box.checked=lire("ok-"+id)==="1";li.classList.toggle("fini",box.checked);
+ box.onchange=()=>{li.classList.toggle("fini",box.checked);garder("ok-"+id,box.checked?"1":"0");maj()};
+ file.onchange=()=>{
+  if(!file.files[0])return;
+  const r=new FileReader();
+  r.onload=()=>{const s=new Image();s.onload=()=>{
+   const k=Math.min(1,500/s.width),cv=document.createElement("canvas");
+   cv.width=s.width*k;cv.height=s.height*k;cv.getContext("2d").drawImage(s,0,0,cv.width,cv.height);
+   const d=cv.toDataURL("image/jpeg",.8);voir(d);garder("cov-"+id,d)};s.src=r.result};
+  r.readAsDataURL(file.files[0]);
+ };
+ liste.append(li);
+});
+maj();
+const fond=document.getElementById("fond");
+function ville(){
+const nuit=matchMedia("(prefers-color-scheme:dark)").matches,calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;fond.append(R.domElement);
+const S=new THREE.Scene(),ciel=nuit?0x18244a:0x93ccf5;
+S.background=new THREE.Color(ciel);S.fog=new THREE.Fog(ciel,70,200);
+const cam=new THREE.PerspectiveCamera(55,1,.1,400);
+S.add(new THREE.HemisphereLight(0xdfefff,0x555048,nuit?.35:.65));
+const sol=new THREE.DirectionalLight(0xfff0d0,nuit?.35:.75);
+sol.position.set(25,45,20);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);
+Object.assign(sol.shadow.camera,{left:-50,right:50,top:70,bottom:-70,far:160});sol.shadow.bias=-.001;
+sol.target.position.z=-25;S.add(sol,sol.target);
+const mats={},M=c=>mats[c]||(mats[c]=new THREE.MeshStandardMaterial({color:c,roughness:.35,metalness:.05}));
+const cube=new THREE.BoxGeometry(1,1,1),plot=new THREE.CylinderGeometry(.3,.3,.22,12),roue=new THREE.CylinderGeometry(.55,.55,.45,20);
+function mesh(g,m,x,y,z,p){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+function B(w,h,d,c,x,y,z,p){const o=mesh(cube,typeof c==="object"?c:M(c),x,y,z,p);o.scale.set(w,h,d);return o}
+function plots(w,d,c,x,y,z,p){for(let i=-w/2+.5;i<w/2;i++)for(let j=-d/2+.5;j<d/2;j++)mesh(plot,M(c),x+i,y+.11,z+j,p)}
+function pancarte(texte,emoji,fond1){
+ const c=document.createElement("canvas");c.width=256;c.height=384;const g=c.getContext("2d");
+ g.fillStyle=fond1;g.fillRect(0,0,256,384);g.textAlign="center";g.fillStyle="#fff";g.font="bold 44px sans-serif";g.fillText(texte,128,64);
+ g.font="150px sans-serif";g.fillText(emoji,128,275);
+ return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)});
+}
+const pubs=[["DINO","🦖","#20303a"],["GLACES","🍦","#d9468f"],["ESPACE","🚀","#1d2a6b"],["MAGIE","🪄","#5b2a86"],["PIRATES","🏴‍☠️","#1c5d6b"],["NINJA","🥷","#2e7d1f"]].map(a=>pancarte(...a));
+const vitre=new THREE.MeshStandardMaterial({color:0x6fa8cc,roughness:.1,metalness:.5,emissive:nuit?0xffc85a:0,emissiveIntensity:.7});
+const couleurs=[0xb8493c,0xd9c7a0,0x8b929e,0x3f6f9e,0xc47a3a,0x5f8f72];
+const defile=[],PAS=12,N=14,LONG=PAS*N;
+for(let i=0;i<N;i++)for(const s of [-1,1]){
+ const g=new THREE.Group(),n=i*2+(s+1)/2,h=12+(n*7)%17,c=couleurs[(n*5)%6];
+ g.position.set(s*15,0,8-i*PAS);
+ B(8,h,11,c,0,h/2,0,g);plots(8,11,c,0,h,0,g);
+ const face=-s*4.05;
+ for(let y=5;y<h-1;y+=2.6){
+  B(.1,1.5,9.6,vitre,face,y,0,g);
+  for(let z=-3;z<=3;z+=2)B(.18,1.6,.25,c,face,y,z,g);
+  B(.5,.3,11,0xe8e4da,face,y+1.15,0,g);
+ }
+ B(.15,2.6,9,vitre,face,1.5,0,g);
+ B(1.6,.35,10,couleurs[(n+2)%6],face-s*.8,3.3,0,g);
+ if(n%3===0){const a=B(.25,7.5,5,pubs[(n/3)%6],face-s*.5,9,0,g);a.castShadow=false}
+ S.add(g);defile.push(g);
+}
+for(let i=0;i<N;i++){
+ const g=new THREE.Group();g.position.z=8-i*PAS;
+ B(.25,.04,4,0xf2c230,-.3,.03,0,g);B(.25,.04,4,0xf2c230,.3,.03,0,g);
+ for(const s of [-1,1]){
+  B(.25,6,.25,0x1c1f26,s*8,3,3,g);B(1.6,.25,.25,0x1c1f26,s*7.3,6,3,g);
+  B(.7,.5,.7,new THREE.MeshBasicMaterial({color:0xfff1b0}),s*6.6,5.75,3,g);
+  B(.4,1.4,.4,0x6b4226,s*9,.9,-3,g);
+  for(let k=0;k<3;k++){const l=2-k*.5;B(l,.7,l,0x23843f,s*9,1.9+k*.7,-3,g)}
+  plots(1,1,0x23843f,s*9,3.65,-3,g);
+ }
+ S.add(g);defile.push(g);
+}
+B(14,.4,LONG+40,0x454a54,0,-.2,-LONG/2+20,S);
+for(const s of [-1,1])B(14,.7,LONG+40,0xb4b0a6,s*14,-.05,-LONG/2+20,S);
+const autos=[[0xf5b915,-3.4,7,-8],[0xf4f4f4,3.4,-5,-4,true],[0xd9232e,-3.4,10,-60],[0x1668c7,3.4,-8,-45],[0x1f9d4c,-3.4,6,-110]].map(([c,x,v,z,police])=>{
+ const g=new THREE.Group();g.position.set(x,0,z);
+ B(3,.9,6,c,0,1.1,0,g);B(3.1,.3,6.2,police?0x1d4f9c:0x30333a,0,.75,0,g);
+ B(2.6,1,2.6,vitre,0,2.05,.4,g);B(2.8,.3,2.8,c,0,2.7,.4,g);
+ plots(2,2,c,0,2.85,.4,g);plots(2,2,c,0,1.55,-1.9,g);
+ for(const a of [-1.55,1.55])for(const b of [-2,2]){
+  mesh(roue,M(0x111317),a,.55,b,g).rotation.z=Math.PI/2;B(.5,.45,.45,0xc9ccd2,a,.55,b,g);
+ }
+ const avant=v>0?1:-1;
+ for(const a of [-1,1])B(.55,.4,.15,new THREE.MeshBasicMaterial({color:0xfff6c8}),a,1.15,3.02*avant,g);
+ const gyro=police?[B(.8,.35,.6,new THREE.MeshBasicMaterial({color:0xff2222}),-.5,3.05,.4,g),B(.8,.35,.6,new THREE.MeshBasicMaterial({color:0x2277ff}),.5,3.05,.4,g)]:null;
+ S.add(g);return{g,v,gyro};
+});
+function taille(){
+ const w=innerWidth,h=innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.fov=w<h?72:52;cam.updateProjectionMatrix();
+}
+addEventListener("resize",()=>{taille();R.render(S,cam)});taille();
+let avant=0;
+function image(t){
+ const dt=calme?0:Math.min((t-avant)/1000,.05);avant=t;
+ for(const g of defile){g.position.z+=4*dt;if(g.position.z>20)g.position.z-=LONG}
+ for(const a of autos){
+  a.g.position.z+=a.v*dt;
+  if(a.g.position.z>25)a.g.position.z-=LONG;if(a.g.position.z<-150)a.g.position.z+=LONG;
+  if(a.gyro){const on=Math.floor(t/250)%2;a.gyro[0].visible=!!on;a.gyro[1].visible=!on}
+ }
+ cam.position.set(calme?0:Math.sin(t/7000)*2.5,7,19);cam.lookAt(0,5,-20);
+ R.render(S,cam);if(!calme)requestAnimationFrame(image);
+}
+requestAnimationFrame(image);
+}
+try{ville()}catch(e){}
+const voirVille=document.getElementById("voir");
+voirVille.onclick=()=>{const cache=document.querySelector("main").classList.toggle("cache");voirVille.textContent=cache?"Revenir à ma liste":"Voir la ville"};
+</script>
+</body>
+</html>
